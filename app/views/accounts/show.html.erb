@@ -1,0 +1,46 @@
+<div class="settings-page">
+  <h1 class="settings-title">設定</h1>
+
+  <div class="settings-layout">
+
+    <%= render "shared/settings_menu" %>
+
+    <main class="settings-content">
+
+      <div class="settings-heading">
+        <h2>アカウント</h2>
+      </div>
+
+      <div class="settings-detail-list">
+
+        <div class="settings-detail-row">
+          <div class="settings-detail-label">
+            メールアドレス
+          </div>
+
+          <div class="settings-detail-value">
+            <%= current_user.email %>
+          </div>
+        </div>
+
+        <div class="settings-detail-row">
+          <div class="settings-detail-label">
+            パスワード
+          </div>
+
+          <div class="settings-detail-value">
+            *********
+          </div>
+        </div>
+
+      </div>
+
+      <div class="settings-view-actions">
+        <%= link_to "編集",
+                    edit_user_registration_path,
+                    class: "settings-button settings-button-save" %>
+      </div>
+
+    </main>
+  </div>
+</div>

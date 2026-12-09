@@ -1,0 +1,58 @@
+<div class="settings-page">
+  <h1 class="settings-title">設定</h1>
+
+  <div class="settings-layout">
+
+    <%= render "shared/settings_menu" %>
+
+    <main class="settings-content">
+
+      <div class="settings-heading">
+        <h2>プロフィール</h2>
+      </div>
+
+      <div class="profile-show">
+
+        <!-- プロフィール画像 -->
+        <div class="profile-show-image">
+          <% if current_user.avatar.attached? %>
+            <%= image_tag current_user.avatar,
+                          class: "profile-avatar",
+                          alt: "プロフィール画像" %>
+          <% else %>
+            <%= image_tag "default_avatar.svg",
+                          class: "profile-avatar",
+                          alt: "デフォルトプロフィール画像" %>
+          <% end %>
+        </div>
+
+        <!-- 名前 -->
+        <div class="profile-show-field">
+          <h3>名前</h3>
+          <p><%= current_user.name %></p>
+        </div>
+
+        <!-- 自己紹介 -->
+        <div class="profile-show-field">
+          <h3>自己紹介</h3>
+
+          <% if current_user.introduction.present? %>
+            <div class="profile-show-introduction">
+              <%= simple_format(current_user.introduction) %>
+            </div>
+          <% else %>
+            <p class="profile-empty">未設定</p>
+          <% end %>
+        </div>
+
+      </div>
+
+      <div class="settings-view-actions">
+        <%= link_to "編集",
+                    edit_profile_path,
+                    class: "settings-button settings-button-save" %>
+      </div>
+
+    </main>
+  </div>
+</div>

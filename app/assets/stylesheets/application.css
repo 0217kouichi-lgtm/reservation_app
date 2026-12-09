@@ -3,5 +3,7 @@
  *= require header
  *= require login
  *= require signup
+ *= require account
+ *= require profile
  *= require_self
  */

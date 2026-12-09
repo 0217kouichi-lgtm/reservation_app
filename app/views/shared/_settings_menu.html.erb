@@ -1,0 +1,17 @@
+<nav class="settings-menu" aria-label="設定メニュー">
+
+  <%= link_to "アカウント",
+              account_path,
+              class: "settings-menu-link #{
+                'is-active' if current_page?(account_path) ||
+                               current_page?(edit_user_registration_path)
+              }" %>
+
+  <%= link_to "プロフィール",
+              profile_path,
+              class: "settings-menu-link #{
+                'is-active' if current_page?(profile_path) ||
+                               current_page?(edit_profile_path)
+              }" %>
+
+</nav>

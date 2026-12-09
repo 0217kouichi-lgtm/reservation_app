@@ -1,0 +1,101 @@
+<div class="settings-page">
+  <h1 class="settings-title">設定</h1>
+
+  <div class="settings-layout">
+
+    <!-- 左側の設定メニュー -->
+    <%= render "shared/settings_menu" %>
+
+    <!-- 右側のアカウント編集フォーム -->
+    <main class="settings-content">
+
+      <div class="settings-heading">
+        <h2>アカウント</h2>
+      </div>
+
+      <%= form_for(
+            resource,
+            as: resource_name,
+            url: registration_path(resource_name),
+            html: { method: :put, class: "settings-form" }
+          ) do |f| %>
+
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <!-- メールアドレス -->
+        <div class="settings-field">
+          <%= f.label :email, "メールアドレス" %>
+
+          <div>
+            <%= f.email_field :email,
+                              autofocus: true,
+                              autocomplete: "email" %>
+
+            <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+              <p class="settings-help">
+                確認待ちのメールアドレス：<%= resource.unconfirmed_email %>
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- 変更後パスワード -->
+        <div class="settings-field">
+          <div class="settings-label-group">
+            <%= f.label :password, "変更後パスワード" %>
+            <p class="settings-help">※変更する場合のみ入力</p>
+          </div>
+
+          <div>
+            <%= f.password_field :password,
+                                 autocomplete: "new-password",
+                                 placeholder: "変更後パスワードを入力" %>
+
+            <% if @minimum_password_length %>
+              <p class="settings-password-help">
+                <%= @minimum_password_length %>文字以上
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- 確認用パスワード -->
+        <div class="settings-field">
+          <div class="settings-label-group">
+            <%= f.label :password_confirmation, "確認用パスワード" %>
+            <p class="settings-help">※変更する場合のみ入力</p>
+          </div>
+
+          <div>
+            <%= f.password_field :password_confirmation,
+                                 autocomplete: "new-password",
+                                 placeholder: "変更後パスワードを入力" %>
+          </div>
+        </div>
+
+        <!-- 現在のパスワード -->
+        <div class="settings-field">
+          <%= f.label :current_password, "現在のパスワード" %>
+
+          <div>
+            <%= f.password_field :current_password,
+                                 autocomplete: "current-password",
+                                 placeholder: "現在のパスワードを入力" %>
+          </div>
+        </div>
+
+        <!-- キャンセル・保存 -->
+        <div class="settings-actions">
+          <%= link_to "キャンセル",
+            account_path,
+            class: "settings-button settings-button-cancel" %>
+
+          <%= f.submit "保存",
+                       class: "settings-button settings-button-save" %>
+        </div>
+
+      <% end %>
+
+    </main>
+  </div>
+</div>
