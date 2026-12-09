@@ -3,3 +3,41 @@ body {
   margin: 0;
   font-family: sans-serif;
 }
+
+/* フラッシュメッセージ全体 */
+.flash-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 16px auto 0;
+  box-sizing: border-box;
+}
+
+/* メッセージ共通 */
+.flash-message {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 成功メッセージ */
+.flash-notice {
+  color: #286442;
+  background-color: #edf8f0;
+  border: 1px solid #b8e2c4;
+}
+
+/* エラーメッセージ */
+.flash-alert {
+  color: #b42318;
+  background-color: #fff1f0;
+  border: 1px solid #f3c1bd;
+}
+
+/* スマートフォン */
+@media (max-width: 767px) {
+  .flash-container {
+    width: 92%;
+  }
+}

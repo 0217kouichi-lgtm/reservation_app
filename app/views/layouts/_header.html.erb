@@ -5,7 +5,17 @@
     <% if user_signed_in? %>
       <details class="header-dropdown">
         <summary class="header-user">
-          <span class="header-avatar" aria-hidden="true">★</span>
+          <span class="header-avatar" aria-hidden="true">
+            <% if current_user.avatar.attached? %>
+              <%= image_tag current_user.avatar,
+                            class: "header-avatar-image",
+                            alt: "" %>
+            <% else %>
+              <%= image_tag "default_avatar.svg",
+                            class: "header-avatar-image",
+                            alt: "" %>
+            <% end %>
+          </span>
           <span class="header-user-name"><%= current_user.name %></span>
           <span class="header-caret" aria-hidden="true">⌄</span>
         </summary>
@@ -14,7 +24,9 @@
           <%= link_to "施設の新規登録", "#", class: "header-dropdown-item" %>
           <%= link_to "予約済み一覧", "#", class: "header-dropdown-item" %>
           <%= link_to "登録済み一覧", "#", class: "header-dropdown-item" %>
-          <%= link_to "アカウント設定", "#", class: "header-dropdown-item" %>
+          <%= link_to "アカウント設定",
+            account_path,
+            class: "header-dropdown-item" %>
           <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "header-dropdown-item header-logout-btn" %>
         </div>
       </details>

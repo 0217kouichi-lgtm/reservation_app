@@ -1,0 +1,14 @@
+<div class="flash-container">
+  <% flash.each do |type, message| %>
+    <% next if type.to_sym == :timedout %>
+
+    <% is_notice = type.to_s == "notice" %>
+
+    <div
+      class="flash-message <%= is_notice ? 'flash-notice' : 'flash-alert' %>"
+      role="<%= is_notice ? 'status' : 'alert' %>"
+    >
+      <%= message %>
+    </div>
+  <% end %>
+</div>
