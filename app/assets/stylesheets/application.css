@@ -5,5 +5,10 @@
  *= require signup
  *= require account
  *= require profile
+ *= require rooms/base
+ *= require rooms/index
+ *= require rooms/show
+ *= require rooms/form
+ *= require rooms/management
  *= require_self
  */

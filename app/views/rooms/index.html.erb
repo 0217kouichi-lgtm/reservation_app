@@ -1,0 +1,30 @@
+
+<div class="rooms-container rooms-index">
+
+  <div class="rooms-index__header">
+    <div>
+      <h1 class="rooms-index__title">登録した施設</h1>
+      <p class="rooms-index__subtitle">
+        あなたが登録した宿泊施設の一覧です。
+      </p>
+    </div>
+
+    <%= link_to "施設を登録する",
+                new_room_path,
+                class: "rooms-index__new-link" %>
+  </div>
+
+  <% if @rooms.any? %>
+    <div class="rooms-index__grid">
+      <%= render partial: "room_card",
+                 collection: @rooms,
+                 as: :room %>
+    </div>
+  <% else %>
+    <div class="rooms-index__empty">
+      <p>まだ施設が登録されていません。</p>
+      <p>「施設を登録する」から最初の施設を登録しましょう。</p>
+    </div>
+  <% end %>
+
+</div>

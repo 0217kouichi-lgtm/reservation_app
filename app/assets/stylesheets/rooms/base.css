@@ -1,0 +1,17 @@
+/* 施設関連ページ共通 */
+
+.rooms-container {
+  width: calc(100% - 48px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 0;
+  box-sizing: border-box;
+}
+
+/* スマートフォン */
+@media (max-width: 639px) {
+  .rooms-container {
+    width: calc(100% - 32px);
+    padding: 24px 0;
+  }
+}

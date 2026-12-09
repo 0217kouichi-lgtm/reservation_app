@@ -1,0 +1,168 @@
+/* ========================================
+   施設一覧ページ
+======================================== */
+
+/* ページ見出し */
+.rooms-index__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.rooms-index__title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.rooms-index__subtitle {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* 施設登録リンク */
+.rooms-index__new-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 24px;
+  border-radius: 8px;
+  background-color: #ff795b;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rooms-index__new-link:hover {
+  opacity: 0.85;
+}
+
+/* 施設一覧のグリッド */
+.rooms-index__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* 施設カード */
+.rooms-index__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  background-color: #fff;
+}
+
+/* 施設画像 */
+.rooms-index__card-image-link {
+  display: block;
+  overflow: hidden;
+}
+
+.rooms-index__card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 581 / 335;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.rooms-index__card-image-link:hover .rooms-index__card-image {
+  transform: scale(1.04);
+}
+
+/* カード内の情報 */
+.rooms-index__card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.rooms-index__card-name {
+  margin: 0 0 12px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.rooms-index__card-name a {
+  color: #333;
+  text-decoration: none;
+}
+
+.rooms-index__card-name a:hover {
+  color: #ff795b;
+}
+
+.rooms-index__card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0 0 18px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.rooms-index__card-price {
+  margin: auto 0 12px;
+  color: #ff795b;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.rooms-index__card-date {
+  margin: 0;
+  color: #888;
+  font-size: 12px;
+}
+
+/* 施設が未登録の場合 */
+.rooms-index__empty {
+  padding: 64px 24px;
+  border-radius: 12px;
+  background-color: #fff8f3;
+  text-align: center;
+  color: #777;
+}
+
+/* ========================================
+   タブレット：2列
+======================================== */
+@media (max-width: 1023px) {
+  .rooms-index__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* ========================================
+   スマートフォン：1列
+======================================== */
+@media (max-width: 639px) {
+  .rooms-index__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .rooms-index__title {
+    font-size: 24px;
+  }
+
+  .rooms-index__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .rooms-index__card-body {
+    padding: 16px;
+  }
+}

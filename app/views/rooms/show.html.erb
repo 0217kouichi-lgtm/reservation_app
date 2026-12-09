@@ -1,0 +1,48 @@
+
+<div class="rooms-container rooms-show">
+
+  <%= link_to "← 戻る",
+              request.referer || rooms_path,
+              class: "rooms-show__back-link" %>
+
+  <section class="rooms-show__content">
+
+    <div class="rooms-show__image">
+      <% if @room.image.attached? %>
+        <%= image_tag @room.image,
+                      alt: @room.name %>
+      <% else %>
+        <%= image_tag "room_image.png",
+                      alt: @room.name %>
+      <% end %>
+    </div>
+
+    <div class="rooms-show__info">
+
+      <h1 class="rooms-show__name">
+        <%= @room.name %>
+      </h1>
+
+      <p class="rooms-show__address">
+        <%= @room.address %>
+      </p>
+
+      <div class="rooms-show__price">
+        <%= number_to_currency(
+              @room.price,
+              unit: "¥",
+              precision: 0
+            ) %>
+        <span>/ 泊</span>
+      </div>
+
+      <div class="rooms-show__description">
+        <h2>施設の紹介</h2>
+        <p><%= @room.description %></p>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

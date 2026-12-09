@@ -21,13 +21,26 @@
         </summary>
 
         <div class="header-dropdown-menu">
-          <%= link_to "施設の新規登録", "#", class: "header-dropdown-item" %>
-          <%= link_to "予約済み一覧", "#", class: "header-dropdown-item" %>
-          <%= link_to "登録済み一覧", "#", class: "header-dropdown-item" %>
+          <%= link_to "施設の新規登録",
+                      new_room_path,
+                      class: "header-dropdown-item" %>
+
+          <%= link_to "予約済み一覧",
+                      "#",
+                      class: "header-dropdown-item" %>
+
+          <%= link_to "登録済み一覧",
+                      rooms_path,
+                      class: "header-dropdown-item" %>
+
           <%= link_to "アカウント設定",
-            account_path,
-            class: "header-dropdown-item" %>
-          <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "header-dropdown-item header-logout-btn" %>
+                      account_path,
+                      class: "header-dropdown-item" %>
+
+          <%= button_to "ログアウト",
+                        destroy_user_session_path,
+                        method: :delete,
+                        class: "header-dropdown-item header-logout-btn" %>
         </div>
       </details>
     <% else %>

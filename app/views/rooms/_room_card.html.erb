@@ -1,0 +1,41 @@
+
+<article class="rooms-index__card">
+
+  <%= link_to room_path(room),
+              class: "rooms-index__card-image-link" do %>
+
+    <% if room.image.attached? %>
+      <%= image_tag room.image,
+                    class: "rooms-index__card-image",
+                    alt: room.name,
+                    loading: "lazy" %>
+    <% else %>
+      <%= image_tag "room_image.png",
+                    class: "rooms-index__card-image",
+                    alt: room.name,
+                    loading: "lazy" %>
+    <% end %>
+
+  <% end %>
+
+  <div class="rooms-index__card-body">
+
+    <h2 class="rooms-index__card-name">
+      <%= link_to room.name, room_path(room) %>
+    </h2>
+
+    <p class="rooms-index__card-description">
+      <%= truncate(room.description, length: 100) %>
+    </p>
+
+    <p class="rooms-index__card-price">
+      <%= number_to_currency(room.price, unit: "¥", precision: 0) %> / 泊
+    </p>
+
+    <p class="rooms-index__card-date">
+      登録日：<%= room.created_at.strftime("%Y/%m/%d") %>
+    </p>
+
+  </div>
+
+</article>
