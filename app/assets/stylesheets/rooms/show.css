@@ -125,3 +125,170 @@
     font-size: 24px;
   }
 }
+
+/* 編集・削除ボタン */
+.rooms-show__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.rooms-show__edit-link,
+.rooms-show__delete-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 120px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff795b;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  line-height: 1.5;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.rooms-show__edit-link:hover,
+.rooms-show__delete-button:hover {
+  opacity: 0.85;
+}
+
+/* ========================================
+   施設削除確認モーダル
+======================================== */
+
+/* モーダル本体 */
+.room-delete-modal {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 40px);
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+/* モーダルの背景 */
+.room-delete-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* モーダル内部 */
+.room-delete-modal__content {
+  padding: 28px;
+}
+
+/* タイトル */
+.room-delete-modal__title {
+  margin: 0 0 24px;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* 施設画像 */
+.room-delete-modal__image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.room-delete-modal__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 581 / 335;
+  object-fit: cover;
+}
+
+/* 施設情報 */
+.room-delete-modal__info {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #fff8f2;
+}
+
+.room-delete-modal__info p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.room-delete-modal__info p:last-child {
+  margin-bottom: 0;
+}
+
+/* 削除時の注意文 */
+.room-delete-modal__warning {
+  margin: 20px 0;
+  color: #c44;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ボタン配置 */
+.room-delete-modal__actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* キャンセルボタン */
+.room-delete-modal__cancel {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 削除ボタンを囲むform */
+.room-delete-modal__actions form {
+  flex: 1;
+  margin: 0;
+}
+
+/* 削除確定ボタン */
+.room-delete-modal__confirm {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c94b4b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.room-delete-modal__cancel:hover {
+  background-color: #f5f5f5;
+}
+
+.room-delete-modal__confirm:hover {
+  background-color: #ae3838;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+@media (max-width: 639px) {
+  .room-delete-modal__content {
+    padding: 20px;
+  }
+
+  .room-delete-modal__title {
+    font-size: 19px;
+  }
+
+  .room-delete-modal__actions {
+    flex-direction: column-reverse;
+  }
+}
