@@ -2,10 +2,10 @@
  *= require common
  *= require header
  *= require pages/home
- *= require login
- *= require signup
- *= require account
- *= require profile
+ *= require users/login
+ *= require users/signup
+ *= require users/account
+ *= require users/profile
  *= require rooms/base
  *= require rooms/index
  *= require rooms/show
