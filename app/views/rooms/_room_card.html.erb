@@ -24,6 +24,10 @@
       <%= link_to room.name, room_path(room) %>
     </h2>
 
+    <p class="rooms-index__card-address">
+      <%= room.address %>
+    </p>
+
     <p class="rooms-index__card-description">
       <%= truncate(room.description, length: 100) %>
     </p>

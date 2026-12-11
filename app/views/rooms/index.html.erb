@@ -1,30 +1,57 @@
+<div class="rooms-search-page">
 
-<div class="rooms-container rooms-index">
+  <!-- 検索フォーム -->
+  <section class="rooms-search-bar">
 
-  <div class="rooms-index__header">
-    <div>
-      <h1 class="rooms-index__title">登録した施設</h1>
-      <p class="rooms-index__subtitle">
-        あなたが登録した宿泊施設の一覧です。
-      </p>
-    </div>
+    <%= form_with url: rooms_path,
+                  method: :get,
+                  local: true,
+                  class: "rooms-search-form" do %>
 
-    <%= link_to "施設を登録する",
-                new_room_path,
-                class: "rooms-index__new-link" %>
-  </div>
+      <%= text_field_tag :area,
+                         params[:area],
+                         placeholder: "エリア名を入力",
+                         class: "rooms-search-input" %>
 
-  <% if @rooms.any? %>
-    <div class="rooms-index__grid">
-      <%= render partial: "room_card",
-                 collection: @rooms,
-                 as: :room %>
-    </div>
-  <% else %>
-    <div class="rooms-index__empty">
-      <p>まだ施設が登録されていません。</p>
-      <p>「施設を登録する」から最初の施設を登録しましょう。</p>
-    </div>
-  <% end %>
+      <%= text_field_tag :keyword,
+                         params[:keyword],
+                         placeholder: "キーワード名を入力",
+                         class: "rooms-search-input" %>
+
+      <%= submit_tag "検索",
+                     class: "rooms-search-submit" %>
+
+    <% end %>
+
+  </section>
+
+  <!-- 検索結果 -->
+  <main class="rooms-search-content">
+
+    <p class="rooms-search-count">
+      <strong><%= @rooms.count %></strong>
+      件が見つかりました。
+    </p>
+
+    <% if @rooms.any? %>
+
+      <div class="rooms-index__grid">
+
+        <%= render partial: "room_card",
+                   collection: @rooms,
+                   as: :room %>
+
+      </div>
+
+    <% else %>
+
+      <div class="rooms-index__empty">
+        <p>該当する施設が見つかりませんでした。</p>
+        <p>検索条件を変更して、もう一度お試しください。</p>
+      </div>
+
+    <% end %>
+
+  </main>
 
 </div>

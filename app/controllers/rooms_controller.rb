@@ -1,13 +1,38 @@
-
 class RoomsController < ApplicationController
   before_action :authenticate_user!,
-                only: %i[index new create edit update destroy]
+                only: %i[new create edit update destroy]
 
   before_action :set_room, only: :show
   before_action :set_owned_room, only: %i[edit update destroy]
 
+  # 全ユーザーの施設一覧・検索結果
   def index
-    @rooms = current_user.rooms.order(created_at: :desc)
+    @rooms = Room.all
+
+    # エリア検索
+    area = params[:area].to_s.strip
+
+    if area.present?
+      @rooms = @rooms.where(
+        "address LIKE ?",
+        "%#{area}%"
+      )
+    end
+
+    # フリーワード検索
+    keyword = params[:keyword].to_s.strip
+
+    if keyword.present?
+      search_word = "%#{keyword}%"
+
+      @rooms = @rooms.where(
+        "name LIKE ? OR description LIKE ?",
+        search_word,
+        search_word
+      )
+    end
+
+    @rooms = @rooms.order(created_at: :desc)
   end
 
   def show
