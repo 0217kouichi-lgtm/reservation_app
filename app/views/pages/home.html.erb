@@ -1,0 +1,150 @@
+<div class="home-page">
+
+  <!-- メインビジュアル -->
+  <section class="home-hero">
+
+    <picture class="home-hero__picture">
+      <source
+        media="(max-width: 767px)"
+        srcset="<%= asset_path('home-view-sp.png') %>">
+
+      <%= image_tag "home-view-pc.jpg",
+                    class: "home-hero__image",
+                    alt: "",
+                    fetchpriority: "high" %>
+    </picture>
+
+    <div class="home-hero__content">
+
+      <h1 class="home-hero__title">
+        Potepan Shareで<br>
+        まだ体験したことのない<br>
+        旅をしよう
+      </h1>
+
+      <!-- エリア検索 -->
+      <div class="home-hero__search">
+
+        <%= form_with url: rooms_path,
+                      method: :get,
+                      local: true,
+                      class: "home-search-form" do %>
+
+          <%= text_field_tag :area,
+                             params[:area],
+                             placeholder: "エリア名を入力",
+                             class: "home-search-input" %>
+
+          <%= submit_tag "検索",
+                         class: "home-search-submit" %>
+
+        <% end %>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- おすすめエリア -->
+  <section class="home-recommendations">
+
+    <h2 class="home-recommendations__title">
+      おすすめのエリア
+    </h2>
+
+    <div class="home-area-grid">
+
+      <!-- 東京 -->
+      <%= link_to rooms_path(area: "東京"),
+                  class: "home-area-card" do %>
+
+        <%= image_tag "recommendedarea-tokyo.jpg",
+                      alt: "東京",
+                      class: "home-area-card__image",
+                      loading: "lazy" %>
+
+        <div class="home-area-card__label">
+          <span>東京</span>
+          <small>Tokyo</small>
+        </div>
+
+      <% end %>
+
+
+      <!-- 大阪 -->
+      <%= link_to rooms_path(area: "大阪"),
+                  class: "home-area-card" do %>
+
+        <%= image_tag "recommendedarea-osaka.jpg",
+                      alt: "大阪",
+                      class: "home-area-card__image",
+                      loading: "lazy" %>
+
+        <div class="home-area-card__label">
+          <span>大阪</span>
+          <small>Osaka</small>
+        </div>
+
+      <% end %>
+
+
+      <!-- 京都 -->
+      <%= link_to rooms_path(area: "京都"),
+                  class: "home-area-card" do %>
+
+        <%= image_tag "recommendedarea-kyoto.jpg",
+                      alt: "京都",
+                      class: "home-area-card__image",
+                      loading: "lazy" %>
+
+        <div class="home-area-card__label">
+          <span>京都</span>
+          <small>Kyoto</small>
+        </div>
+
+      <% end %>
+
+
+      <!-- 札幌 -->
+      <%= link_to rooms_path(area: "札幌"),
+                  class: "home-area-card" do %>
+
+        <%= image_tag "recommendedarea-sapporo.jpg",
+                      alt: "札幌",
+                      class: "home-area-card__image",
+                      loading: "lazy" %>
+
+        <div class="home-area-card__label">
+          <span>札幌</span>
+          <small>Sapporo</small>
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </section>
+
+
+  <!-- フッター -->
+  <footer class="home-footer">
+
+    <div class="home-footer__inner">
+
+      <div class="home-footer__logo">
+        Potepan Share
+      </div>
+
+      <p>
+        Copyright © Potepan Share
+        <%= Date.current.year %>
+        All rights reserved
+      </p>
+
+    </div>
+
+  </footer>
+
+</div>

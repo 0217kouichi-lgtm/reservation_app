@@ -1,6 +1,7 @@
 /*
  *= require common
  *= require header
+ *= require pages/home
  *= require login
  *= require signup
  *= require account

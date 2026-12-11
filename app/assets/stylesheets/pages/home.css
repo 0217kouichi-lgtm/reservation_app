@@ -1,0 +1,334 @@
+/* ========================================
+   トップページ
+======================================== */
+
+/* メインビジュアル */
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+/* メイン画像 */
+
+.home-hero__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.home-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* メイン画像上のコンテンツ */
+
+.home-hero__content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* キャッチコピー */
+
+.home-hero__title {
+  margin: 0 0 26px;
+  color: #ffffff;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 1.3;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* 検索フォームの背景 */
+
+.home-hero__search {
+  width: 100%;
+  max-width: 370px;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 検索フォーム */
+
+.home-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* エリア入力欄 */
+
+.home-search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 3px;
+  background-color: #ffffff;
+
+  font-size: 13px;
+}
+
+/* 検索ボタン */
+
+.home-search-submit {
+  width: 100%;
+  height: 42px;
+
+  border: none;
+  border-radius: 4px;
+
+  background-color: #ff795b;
+  color: #ffffff;
+
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.home-search-submit:hover {
+  background-color: #e96b4e;
+}
+
+
+/* ========================================
+   おすすめエリア
+======================================== */
+
+.home-recommendations {
+  width: 92%;
+  max-width: 724px;
+  margin: 90px auto 110px;
+}
+
+/* 見出し */
+
+.home-recommendations__title {
+  display: inline-block;
+  margin: 0;
+
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ff795b;
+
+  color: #333333;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* エリア一覧 */
+
+.home-area-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  margin-top: 72px;
+}
+
+/* エリアカード */
+
+.home-area-card {
+  position: relative;
+  display: block;
+
+  overflow: hidden;
+  aspect-ratio: 0.72;
+
+  border-radius: 13px;
+  text-decoration: none;
+}
+
+/* エリア画像 */
+
+.home-area-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.home-area-card:hover .home-area-card__image {
+  transform: scale(1.05);
+}
+
+/* 画像の下部にグラデーションを表示 */
+
+.home-area-card::after {
+  content: "";
+
+  position: absolute;
+  inset: 45% 0 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+/* エリア名 */
+
+.home-area-card__label {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  color: #ffffff;
+}
+
+.home-area-card__label span {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.home-area-card__label small {
+  font-size: 12px;
+}
+
+
+/* ========================================
+   フッター
+======================================== */
+
+.home-footer {
+  display: flex;
+  align-items: center;
+
+  min-height: 340px;
+  padding: 60px 0;
+  box-sizing: border-box;
+
+  background-color: #1e2538;
+  color: #ffffff;
+}
+
+.home-footer__inner {
+  width: 92%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.home-footer__logo {
+  margin-bottom: 8px;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.home-footer__inner p {
+  margin: 0;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   タブレット
+======================================== */
+
+@media (max-width: 1023px) {
+
+  .home-hero {
+    height: 360px;
+  }
+
+  .home-area-grid {
+    gap: 12px;
+  }
+
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 767px) {
+
+  .home-hero {
+    height: 620px;
+  }
+
+  .home-hero__title {
+    font-size: 30px;
+  }
+
+  .home-hero__search {
+    max-width: 340px;
+  }
+
+  .home-recommendations {
+    margin-top: 60px;
+    margin-bottom: 70px;
+  }
+
+  .home-recommendations__title {
+    font-size: 20px;
+  }
+
+  .home-area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .home-area-card__label {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .home-footer {
+    min-height: 240px;
+    padding: 50px 0;
+  }
+
+  .home-footer__logo {
+    font-size: 30px;
+  }
+
+}
+
+
+/* ========================================
+   小さいスマートフォン
+======================================== */
+
+@media (max-width: 374px) {
+
+  .home-hero__title {
+    font-size: 25px;
+  }
+
+  .home-area-grid {
+    gap: 10px;
+  }
+
+}
