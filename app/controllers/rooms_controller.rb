@@ -1,6 +1,6 @@
 class RoomsController < ApplicationController
   before_action :authenticate_user!,
-                only: %i[new create edit update destroy]
+                only: %i[own new create edit update destroy]
 
   before_action :set_room, only: :show
   before_action :set_owned_room, only: %i[edit update destroy]
@@ -35,6 +35,11 @@ class RoomsController < ApplicationController
     @rooms = @rooms.order(created_at: :desc)
   end
 
+  # ログイン中のユーザーが登録した施設一覧
+  def own
+    @rooms = current_user.rooms.order(created_at: :desc)
+  end
+
   def show
   end
 
@@ -65,7 +70,7 @@ class RoomsController < ApplicationController
 
   def destroy
     @room.destroy
-    redirect_to rooms_path, notice: "施設を削除しました。"
+    redirect_to own_rooms_path, notice: "施設を削除しました。"
   end
 
   private

@@ -1,0 +1,206 @@
+/* ========================================
+   登録済み一覧
+======================================== */
+
+.rooms-own-page {
+  width: calc(100% - 48px);
+  max-width: 1080px;
+  min-height: 360px;
+  margin: 32px auto 80px;
+}
+
+.rooms-own-title {
+  margin: 0 0 20px;
+  color: #333;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* テーブル全体 */
+
+.rooms-own-table-wrap {
+  width: 100%;
+}
+
+.rooms-own-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* 見出し */
+
+.rooms-own-table thead th {
+  padding: 12px;
+  border-bottom: 1px solid #aaa;
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* 各行 */
+
+.rooms-own-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e5e5;
+  color: #333;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+/* 列幅 */
+
+.rooms-own-table th:nth-child(1) {
+  width: 16%;
+}
+
+.rooms-own-table th:nth-child(2) {
+  width: 16%;
+}
+
+.rooms-own-table th:nth-child(3) {
+  width: 38%;
+}
+
+.rooms-own-table th:nth-child(4) {
+  width: 12%;
+}
+
+.rooms-own-table th:nth-child(5) {
+  width: 18%;
+}
+
+/* 施設画像 */
+
+.rooms-own-image-link {
+  display: block;
+  width: 95px;
+  overflow: hidden;
+}
+
+.rooms-own-image {
+  display: block;
+  width: 95px;
+  height: 56px;
+  object-fit: cover;
+}
+
+/* 施設名 */
+
+.rooms-own-name {
+  color: #4386a6;
+  font-size: 13px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rooms-own-name:hover {
+  text-decoration: underline;
+}
+
+/* 紹介文 */
+
+.rooms-own-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 料金 */
+
+.rooms-own-price {
+  white-space: nowrap;
+}
+
+/* 作成日 */
+
+.rooms-own-date {
+  white-space: nowrap;
+}
+
+/* 未登録の場合 */
+
+.rooms-own-empty {
+  padding: 64px 20px;
+  text-align: center;
+  color: #777;
+}
+
+.rooms-own-new-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  border-radius: 5px;
+  background-color: #ff795b;
+  color: white;
+  text-decoration: none;
+}
+
+/* ========================================
+   タブレット
+======================================== */
+
+@media (max-width: 767px) {
+
+  .rooms-own-page {
+    width: 92%;
+    margin-top: 24px;
+  }
+
+  .rooms-own-title {
+    font-size: 22px;
+  }
+
+  .rooms-own-table th:nth-child(1) {
+    width: 15%;
+  }
+
+  .rooms-own-table th:nth-child(2) {
+    width: 20%;
+  }
+
+  .rooms-own-table th:nth-child(3) {
+    width: 35%;
+  }
+
+  .rooms-own-table th:nth-child(4),
+  .rooms-own-table th:nth-child(5) {
+    width: 15%;
+  }
+
+  .rooms-own-table tbody td {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+}
+
+/* ========================================
+   登録済み一覧：横スクロール対応
+======================================== */
+
+.rooms-own-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rooms-own-table {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+/* スクロールバーを表示する領域 */
+@media (max-width: 959px) {
+  .rooms-own-table-wrap {
+    padding-bottom: 8px;
+  }
+}

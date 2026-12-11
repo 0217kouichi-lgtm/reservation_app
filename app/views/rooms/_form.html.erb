@@ -76,7 +76,7 @@
         ) %>
 
     <%= link_to "キャンセル",
-                room.persisted? ? room_path(room) : rooms_path,
+                room.persisted? ? room_path(room) : own_rooms_path,
                 class: "rooms-form__cancel" %>
   </div>
 

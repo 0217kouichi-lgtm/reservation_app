@@ -7,7 +7,11 @@ Rails.application.routes.draw do
 
   resource :account, only: :show
 
-  resources :rooms
+  resources :rooms do
+    collection do
+      get :own
+    end
+  end
 
   root "rooms#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
