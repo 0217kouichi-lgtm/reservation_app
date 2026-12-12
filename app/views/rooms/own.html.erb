@@ -1,4 +1,6 @@
-<div class="rooms-own-page">
+<div class="rooms-own-page"
+     data-controller="room-actions"
+     data-action="click@window->room-actions#closeOnOutsideClick">
 
   <h1 class="rooms-own-title">登録済み一覧</h1>
 
@@ -15,6 +17,7 @@
             <th>紹介文</th>
             <th>料金</th>
             <th>作成日</th>
+            <th></th>
           </tr>
         </thead>
 
@@ -73,7 +76,105 @@
                   <%= room.created_at.strftime("%Y/%m/%d") %>
                 </span>
               </td>
+              <!-- 操作メニュー -->
+              <td data-label="操作"
+                  class="rooms-own-actions-cell">
 
+                <div class="rooms-own-actions"
+                    data-room-actions-item
+                    data-controller="room-delete-modal">
+
+                  <!-- 三点ボタン -->
+                  <button type="button"
+                          class="rooms-own-actions__button"
+                          aria-label="施設の操作メニュー"
+                          aria-expanded="false"
+                          aria-controls="room-actions-menu-<%= room.id %>"
+                          data-room-actions-target="button"
+                          data-action="click->room-actions#toggle">
+
+                    <span aria-hidden="true">⋮</span>
+
+                  </button>
+
+                  <!-- ドロップダウンメニュー -->
+                  <div class="rooms-own-actions__menu"
+                      id="room-actions-menu-<%= room.id %>"
+                      data-room-actions-target="menu"
+                      hidden>
+
+                    <%= link_to "編集",
+                                edit_room_path(room),
+                                class: "rooms-own-actions__link" %>
+
+                    <button type="button"
+                            class="rooms-own-actions__delete"
+                            data-action="click->room-actions#close click->room-delete-modal#open">
+                      削除
+                    </button>
+
+                  </div>
+
+                  <!-- 削除確認モーダル -->
+                  <dialog class="room-delete-modal"
+                          data-room-delete-modal-target="dialog">
+
+                    <div class="room-delete-modal__content">
+
+                      <h2 class="room-delete-modal__title">
+                        この施設を削除しますか？
+                      </h2>
+
+                      <div class="room-delete-modal__image">
+                        <% if room.image.attached? %>
+                          <%= image_tag room.image, alt: room.name %>
+                        <% else %>
+                          <%= image_tag "room_image.png", alt: room.name %>
+                        <% end %>
+                      </div>
+
+                      <div class="room-delete-modal__info">
+                        <p>
+                          <strong>施設名：</strong>
+                          <%= room.name %>
+                        </p>
+
+                        <p>
+                          <strong>宿泊料金：</strong>
+                          <%= number_to_currency(
+                                room.price,
+                                unit: "¥",
+                                precision: 0
+                              ) %> / 泊
+                        </p>
+                      </div>
+
+                      <p class="room-delete-modal__warning">
+                        この施設を削除すると、元に戻すことはできません。
+                      </p>
+
+                      <div class="room-delete-modal__actions">
+
+                        <button type="button"
+                                class="room-delete-modal__cancel"
+                                data-action="click->room-delete-modal#close">
+                          キャンセル
+                        </button>
+
+                        <%= button_to "削除する",
+                                      room_path(room),
+                                      method: :delete,
+                                      class: "room-delete-modal__confirm" %>
+
+                      </div>
+
+                    </div>
+
+                  </dialog>
+
+                </div>
+
+              </td>
             </tr>
 
           <% end %>

@@ -51,6 +51,8 @@
 
 /* 列幅 */
 
+/* 列幅 */
+
 .rooms-own-table th:nth-child(1) {
   width: 16%;
 }
@@ -60,7 +62,7 @@
 }
 
 .rooms-own-table th:nth-child(3) {
-  width: 38%;
+  width: 34%;
 }
 
 .rooms-own-table th:nth-child(4) {
@@ -69,6 +71,10 @@
 
 .rooms-own-table th:nth-child(5) {
   width: 18%;
+}
+
+.rooms-own-table th:nth-child(6) {
+  width: 4%;
 }
 
 /* 施設画像 */
@@ -156,21 +162,28 @@
   }
 
   .rooms-own-table th:nth-child(1) {
-    width: 15%;
-  }
+  width: 15%;
+}
 
-  .rooms-own-table th:nth-child(2) {
-    width: 20%;
-  }
+.rooms-own-table th:nth-child(2) {
+  width: 20%;
+}
 
-  .rooms-own-table th:nth-child(3) {
-    width: 35%;
-  }
+.rooms-own-table th:nth-child(3) {
+  width: 31%;
+}
 
-  .rooms-own-table th:nth-child(4),
-  .rooms-own-table th:nth-child(5) {
-    width: 15%;
-  }
+.rooms-own-table th:nth-child(4) {
+  width: 15%;
+}
+
+.rooms-own-table th:nth-child(5) {
+  width: 15%;
+}
+
+.rooms-own-table th:nth-child(6) {
+  width: 4%;
+}
 
   .rooms-own-table tbody td {
     padding: 10px 6px;
@@ -203,4 +216,110 @@
   .rooms-own-table-wrap {
     padding-bottom: 8px;
   }
+}
+
+/* ========================================
+   施設操作メニュー
+======================================== */
+
+/* 三点ボタンの配置 */
+.rooms-own-actions-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 三点ボタンとメニューの配置基準 */
+.rooms-own-actions {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  right: 60px;
+}
+
+/* 三点ボタン */
+.rooms-own-actions__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #999;
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ボタンにマウスを乗せたとき */
+.rooms-own-actions__button:hover {
+  background-color: #f2f2f2;
+  color: #444;
+}
+
+/* キーボード操作時 */
+.rooms-own-actions__button:focus-visible {
+  outline: 2px solid #4386a6;
+  outline-offset: 2px;
+}
+
+/* ドロップダウンメニュー */
+/* ドロップダウンメニュー */
+.rooms-own-actions__menu {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  right: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 120px;
+  padding: 5px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+/* hidden属性による非表示 */
+.rooms-own-actions__menu[hidden] {
+  display: none;
+}
+
+/* 編集・削除の共通デザイン */
+.rooms-own-actions__link,
+.rooms-own-actions__delete {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #444;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* 編集 */
+.rooms-own-actions__link:hover {
+  background-color: #f5f5f5;
+}
+
+/* 削除 */
+.rooms-own-actions__delete {
+  color: #c44;
+}
+
+.rooms-own-actions__delete:hover {
+  background-color: #fff1f1;
 }
