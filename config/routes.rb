@@ -7,11 +7,23 @@ Rails.application.routes.draw do
 
   resource :account, only: :show
 
+
   resources :rooms do
     collection do
       get :own
     end
+
+    # 施設に紐づく予約機能
+    resources :reservations, only: %i[new create] do
+      collection do
+        post :confirm
+      end
+    end
   end
+
+# 自分の予約一覧
+resources :reservations, only: :index
+
 
   root "pages#home"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
