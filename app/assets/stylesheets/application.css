@@ -11,5 +11,6 @@
  *= require rooms/show
  *= require rooms/form
  *= require rooms/management
+ *= require reservations/confirm
  *= require_self
  */

@@ -292,3 +292,137 @@
     flex-direction: column-reverse;
   }
 }
+
+
+/* ========================================
+   宿泊予約フォーム
+======================================== */
+
+/* 予約フォーム全体 */
+.rooms-show__booking {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e8ded6;
+}
+
+/* 予約フォームの見出し */
+.rooms-show__booking-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* 入力フォーム */
+.rooms-show__booking form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+  border-radius: 6px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* 入力項目 */
+.rooms-show__booking-field {
+  min-width: 0;
+}
+
+/* ラベル */
+.rooms-show__booking-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 日付・人数入力欄 */
+.rooms-show__booking-field input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #444;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 入力欄にフォーカスしたとき */
+.rooms-show__booking-field input:focus {
+  outline: none;
+  border-color: #ff795b;
+  box-shadow: 0 0 0 2px rgba(255, 121, 91, 0.15);
+}
+
+/* バリデーションエラー */
+.rooms-show__field-error {
+  margin: 6px 0 0;
+  color: #c44;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 予約確認ボタン */
+.rooms-show__booking-submit {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff795b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.rooms-show__booking-submit:hover {
+  opacity: 0.85;
+}
+
+/* ログイン案内 */
+.rooms-show__booking > p {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 14px;
+}
+
+.rooms-show__booking > a {
+  color: #4386a6;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.rooms-show__booking > a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 639px) {
+
+  .rooms-show__booking-title {
+    font-size: 18px;
+  }
+
+  .rooms-show__booking form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .rooms-show__booking-submit {
+    grid-column: auto;
+  }
+
+}

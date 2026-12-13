@@ -1,0 +1,153 @@
+
+/* ========================================
+   予約確認ページ
+======================================== */
+
+.reservations-confirm-page {
+  width: calc(100% - 48px);
+  max-width: 562px;
+  margin: 32px auto 80px;
+  color: #333;
+}
+
+/* 予約確認全体 */
+
+.reservations-confirm {
+  width: 100%;
+}
+
+/* ページ見出し */
+
+.reservations-confirm__title {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* 施設名 */
+
+.reservations-confirm__room-name {
+  margin: 0 0 18px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* 予約内容 */
+
+.reservations-confirm__details {
+  width: 100%;
+}
+
+/* 各項目 */
+
+.reservations-confirm__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 0;
+  font-size: 14px;
+}
+
+/* 支払い金額 */
+
+.reservations-confirm__total {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e5e5;
+  font-weight: bold;
+}
+
+.reservations-confirm__total span:last-child {
+  font-size: 17px;
+}
+
+/* 案内文 */
+
+.reservations-confirm__note {
+  margin: 20px 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 予約確定フォーム */
+
+.reservations-confirm form {
+  width: 100%;
+}
+
+/* 予約確定ボタン */
+
+.reservations-confirm__submit {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff795b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.reservations-confirm__submit:hover {
+  opacity: 0.85;
+}
+
+/* キャンセルリンク */
+
+.reservations-confirm__cancel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #666;
+  font-size: 14px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.reservations-confirm__cancel:hover {
+  background-color: #f7f7f7;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 639px) {
+
+  .reservations-confirm-page {
+    width: calc(100% - 32px);
+    margin: 24px auto 60px;
+  }
+
+  .reservations-confirm__title {
+    font-size: 20px;
+  }
+
+  .reservations-confirm__row {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .reservations-confirm__total span:last-child {
+    font-size: 16px;
+  }
+
+  .reservations-confirm__note {
+    font-size: 12px;
+  }
+
+}

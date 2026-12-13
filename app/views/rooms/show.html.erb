@@ -41,6 +41,90 @@
         <p><%= @room.description %></p>
       </div>
 
+      <!-- 予約フォーム -->
+      <div class="rooms-show__booking">
+
+        <h2 class="rooms-show__booking-title">
+          宿泊予約
+        </h2>
+
+        <% if user_signed_in? %>
+
+          <%= form_with model: @reservation,
+                        url: confirm_room_reservations_path(@room),
+                        method: :post,
+                        data: { turbo: false } do |form| %>
+
+            <!-- チェックイン -->
+            <div class="rooms-show__booking-field">
+
+              <%= form.label :checkin_at, "チェックイン" %>
+
+              <%= form.date_field :checkin_at,
+                                  min: Date.current,
+                                  required: true %>
+
+              <% @reservation.errors.full_messages_for(:checkin_at).each do |message| %>
+                <p class="rooms-show__field-error">
+                  <%= message %>
+                </p>
+              <% end %>
+
+            </div>
+
+            <!-- チェックアウト -->
+            <div class="rooms-show__booking-field">
+
+              <%= form.label :checkout_at, "チェックアウト" %>
+
+              <%= form.date_field :checkout_at,
+                                  min: Date.current + 1.day,
+                                  required: true %>
+
+              <% @reservation.errors.full_messages_for(:checkout_at).each do |message| %>
+                <p class="rooms-show__field-error">
+                  <%= message %>
+                </p>
+              <% end %>
+
+            </div>
+
+            <!-- 人数 -->
+            <div class="rooms-show__booking-field">
+
+              <%= form.label :guest_count, "人数" %>
+
+              <%= form.number_field :guest_count,
+                                    min: 1,
+                                    step: 1,
+                                    placeholder: "1",
+                                    required: true %>
+
+              <% @reservation.errors.full_messages_for(:guest_count).each do |message| %>
+                <p class="rooms-show__field-error">
+                  <%= message %>
+                </p>
+              <% end %>
+
+            </div>
+
+            <!-- 予約確認ボタン -->
+            <%= form.submit "予約内容を確認",
+                            class: "rooms-show__booking-submit" %>
+
+          <% end %>
+
+        <% else %>
+
+          <p>予約するにはログインしてください。</p>
+
+          <%= link_to "ログイン",
+                      new_user_session_path %>
+
+        <% end %>
+
+      </div>
+
     </div>
 
   </section>

@@ -19,7 +19,7 @@ class ReservationsController < ApplicationController
       @stay_nights = @reservation.stay_nights
       @total_price = @reservation.total_price
     else
-      render :new, status: :unprocessable_entity
+      render "rooms/show", status: :unprocessable_entity
     end
   end
   # 予約確定処理
