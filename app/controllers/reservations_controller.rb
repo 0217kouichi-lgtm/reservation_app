@@ -29,9 +29,10 @@ class ReservationsController < ApplicationController
 
     if @reservation.save
       redirect_to reservations_path,
-                  notice: "予約が完了しました。"
+                  notice: "予約が完了しました。",
+                  status: :see_other
     else
-      render :new, status: :unprocessable_entity
+      render "rooms/show", status: :unprocessable_entity
     end
   end
 
