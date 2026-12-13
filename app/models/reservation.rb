@@ -19,6 +19,23 @@ class Reservation < ApplicationRecord
   # チェックアウト日がチェックイン日より後であること
   validate :checkout_at_must_be_after_checkin_at
 
+  # 宿泊日数を計算
+  def stay_nights
+    return unless checkin_at.present? && checkout_at.present?
+
+    (checkout_at - checkin_at).to_i
+  end
+
+  # 宿泊日数・施設料金・人数から合計金額を計算
+  def total_price
+    nights = stay_nights
+
+    return unless nights&.positive?
+    return unless room&.price.present? && guest_count.to_i.positive?
+
+    nights * room.price * guest_count
+  end
+
   private
 
   def checkin_at_cannot_be_in_the_past

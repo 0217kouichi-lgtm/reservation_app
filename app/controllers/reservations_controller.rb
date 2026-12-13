@@ -16,12 +16,12 @@ class ReservationsController < ApplicationController
     @reservation.room = @room
 
     if @reservation.valid?
-      # 予約内容が正常なら確認画面を表示
+      @stay_nights = @reservation.stay_nights
+      @total_price = @reservation.total_price
     else
       render :new, status: :unprocessable_entity
     end
   end
-
   # 予約確定処理
   def create
     @reservation = current_user.reservations.build(reservation_params)
