@@ -1,0 +1,123 @@
+
+<div class="reservations-index-page">
+
+  <h1 class="reservations-index-title">
+    予約済み一覧
+  </h1>
+
+  <% if @reservations.any? %>
+
+    <div class="reservations-index-table-wrap">
+
+      <table class="reservations-index-table">
+
+        <thead>
+          <tr>
+            <th>画像</th>
+            <th>施設名</th>
+            <th>紹介文</th>
+            <th>合計料金</th>
+            <th>チェックイン</th>
+            <th>チェックアウト</th>
+            <th>予約確定日時</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% @reservations.each do |reservation| %>
+
+            <tr>
+
+              <!-- 施設画像 -->
+              <td>
+                <%= link_to room_path(reservation.room),
+                            class: "reservations-index-image-link" do %>
+
+                  <% if reservation.room.image.attached? %>
+                    <%= image_tag reservation.room.image,
+                                  alt: reservation.room.name,
+                                  class: "reservations-index-image",
+                                  loading: "lazy" %>
+                  <% else %>
+                    <%= image_tag "room_image.png",
+                                  alt: reservation.room.name,
+                                  class: "reservations-index-image",
+                                  loading: "lazy" %>
+                  <% end %>
+
+                <% end %>
+              </td>
+
+              <!-- 施設名 -->
+              <td>
+                <%= link_to reservation.room.name,
+                            room_path(reservation.room),
+                            class: "reservations-index-name" %>
+              </td>
+
+              <!-- 紹介文 -->
+              <td>
+                <p class="reservations-index-description">
+                  <%= truncate(
+                        reservation.room.description,
+                        length: 80
+                      ) %>
+                </p>
+              </td>
+
+              <!-- 合計料金 -->
+              <td>
+                <span class="reservations-index-price">
+                  <%= number_to_currency(
+                        reservation.total_price,
+                        unit: "¥",
+                        precision: 0
+                      ) %>
+                </span>
+              </td>
+
+              <!-- チェックイン -->
+              <td>
+                <span class="reservations-index-date">
+                  <%= reservation.checkin_at.strftime("%Y/%m/%d") %>
+                </span>
+              </td>
+
+              <!-- チェックアウト -->
+              <td>
+                <span class="reservations-index-date">
+                  <%= reservation.checkout_at.strftime("%Y/%m/%d") %>
+                </span>
+              </td>
+
+              <!-- 予約確定日時 -->
+              <td>
+                <span class="reservations-index-datetime">
+                  <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %>
+                </span>
+              </td>
+
+            </tr>
+
+          <% end %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  <% else %>
+
+    <div class="reservations-index-empty">
+      <p>まだ予約がありません。</p>
+
+      <%= link_to "施設を探す",
+                  rooms_path,
+                  class: "reservations-index-search-link" %>
+    </div>
+
+  <% end %>
+
+</div>

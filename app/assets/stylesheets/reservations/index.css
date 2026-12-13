@@ -1,0 +1,176 @@
+/* ========================================
+   予約済み一覧ページ
+======================================== */
+
+/* ページ全体 */
+.reservations-index-page {
+  width: min(1200px, calc(100% - 48px));
+  margin: 48px auto 80px;
+  color: #333;
+}
+
+/* ページ見出し */
+.reservations-index-title {
+  margin: 0 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* テーブルの横スクロール領域 */
+.reservations-index-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+}
+
+/* テーブル全体 */
+.reservations-index-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+/* 表の見出し */
+.reservations-index-table thead {
+  background-color: #f7f7f7;
+}
+
+.reservations-index-table th {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e5e5e5;
+  color: #555;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* 表の各セル */
+.reservations-index-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e5e5e5;
+  vertical-align: middle;
+}
+
+/* 最後の行の下線 */
+.reservations-index-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 施設画像 */
+.reservations-index-image {
+  display: block;
+  width: 120px;
+  height: 80px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* 施設名 */
+.reservations-index-name {
+  color: #333;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.reservations-index-name:hover {
+  color: #777;
+  text-decoration: underline;
+}
+
+/* 紹介文 */
+.reservations-index-description {
+  min-width: 200px;
+  max-width: 280px;
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 合計料金 */
+.reservations-index-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 日付 */
+.reservations-index-date {
+  white-space: nowrap;
+}
+
+/* 予約確定日時 */
+.reservations-index-datetime {
+  white-space: nowrap;
+  color: #666;
+  font-size: 13px;
+}
+
+/* 予約がない場合 */
+.reservations-index-empty {
+  padding: 64px 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.reservations-index-empty p {
+  margin: 0 0 24px;
+  color: #666;
+}
+
+/* 施設を探すリンク */
+.reservations-index-search-link {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.reservations-index-search-link:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+
+/* ========================================
+   タブレット・スマートフォン
+======================================== */
+
+@media (max-width: 767px) {
+  .reservations-index-page {
+    width: calc(100% - 32px);
+    margin: 32px auto 56px;
+  }
+
+  .reservations-index-title {
+    margin-bottom: 24px;
+    font-size: 22px;
+  }
+
+  .reservations-index-table {
+    min-width: 1050px;
+  }
+
+  .reservations-index-table th,
+  .reservations-index-table td {
+    padding: 12px 10px;
+  }
+
+  .reservations-index-image {
+    width: 100px;
+    height: 70px;
+  }
+
+  .reservations-index-empty {
+    padding: 48px 16px;
+  }
+}
