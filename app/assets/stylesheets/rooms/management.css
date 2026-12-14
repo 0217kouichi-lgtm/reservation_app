@@ -20,12 +20,17 @@
 
 .rooms-own-table-wrap {
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .rooms-own-table {
   width: 100%;
-  border-collapse: collapse;
+  min-width: 960px;
   table-layout: fixed;
+  border-collapse: collapse;
 }
 
 /* 見出し */
@@ -48,8 +53,6 @@
   font-size: 13px;
   vertical-align: middle;
 }
-
-/* 列幅 */
 
 /* 列幅 */
 
@@ -196,21 +199,6 @@
    登録済み一覧：横スクロール対応
 ======================================== */
 
-.rooms-own-table-wrap {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-
-.rooms-own-table {
-  width: 100%;
-  min-width: 960px;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-
 /* スクロールバーを表示する領域 */
 @media (max-width: 959px) {
   .rooms-own-table-wrap {
@@ -266,7 +254,6 @@
   outline-offset: 2px;
 }
 
-/* ドロップダウンメニュー */
 /* ドロップダウンメニュー */
 .rooms-own-actions__menu {
   position: absolute;

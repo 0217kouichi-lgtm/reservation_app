@@ -156,10 +156,6 @@
     font-size: 22px;
   }
 
-  .reservations-index-table {
-    min-width: 1050px;
-  }
-
   .reservations-index-table th,
   .reservations-index-table td {
     padding: 12px 10px;

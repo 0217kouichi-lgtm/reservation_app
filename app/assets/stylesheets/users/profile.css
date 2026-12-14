@@ -39,11 +39,6 @@
   resize: vertical;
 }
 
-.settings-field textarea:focus {
-  border-color: #f47b52;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(244, 123, 82, 0.12);
-}
 
 /*プロフィール閲覧画面用css*/
 /* プロフィール閲覧画面 */
