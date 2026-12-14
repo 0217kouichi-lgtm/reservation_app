@@ -1,0 +1,57 @@
+<div class="rooms-search-page">
+
+  <!-- 検索フォーム -->
+  <section class="rooms-search-bar">
+
+    <%= form_with url: rooms_path,
+                  method: :get,
+                  local: true,
+                  class: "rooms-search-form" do %>
+
+      <%= text_field_tag :area,
+                         params[:area],
+                         placeholder: "エリア名を入力",
+                         class: "rooms-search-input" %>
+
+      <%= text_field_tag :keyword,
+                         params[:keyword],
+                         placeholder: "キーワード名を入力",
+                         class: "rooms-search-input" %>
+
+      <%= submit_tag "検索",
+                     class: "rooms-search-submit" %>
+
+    <% end %>
+
+  </section>
+
+  <!-- 検索結果 -->
+  <main class="rooms-search-content">
+
+    <p class="rooms-search-count">
+      <strong><%= @rooms.count %></strong>
+      件が見つかりました。
+    </p>
+
+    <% if @rooms.any? %>
+
+      <div class="rooms-index__grid">
+
+        <%= render partial: "room_card",
+                   collection: @rooms,
+                   as: :room %>
+
+      </div>
+
+    <% else %>
+
+      <div class="rooms-index__empty">
+        <p>該当する施設が見つかりませんでした。</p>
+        <p>検索条件を変更して、もう一度お試しください。</p>
+      </div>
+
+    <% end %>
+
+  </main>
+
+</div>

@@ -1,0 +1,78 @@
+
+<div class="reservations-confirm-page">
+
+  <div class="reservations-confirm">
+
+    <h1 class="reservations-confirm__title">
+      予約内容の確認
+    </h1>
+
+    <p class="reservations-confirm__room-name">
+      <%= @room.name %>
+    </p>
+
+    <!-- 予約内容 -->
+    <div class="reservations-confirm__details">
+
+      <div class="reservations-confirm__row">
+        <span>チェックイン</span>
+        <span>
+          <%= @reservation.checkin_at.strftime("%Y/%m/%d") %>
+        </span>
+      </div>
+
+      <div class="reservations-confirm__row">
+        <span>チェックアウト</span>
+        <span>
+          <%= @reservation.checkout_at.strftime("%Y/%m/%d") %>
+        </span>
+      </div>
+
+      <div class="reservations-confirm__row">
+        <span>宿泊日数</span>
+        <span><%= @stay_nights %>泊</span>
+      </div>
+
+      <div class="reservations-confirm__row">
+        <span>人数</span>
+        <span><%= @reservation.guest_count %>人</span>
+      </div>
+
+      <div class="reservations-confirm__row reservations-confirm__total">
+        <span>お支払い金額</span>
+        <span>
+          <%= number_to_currency(
+                @total_price,
+                unit: "¥",
+                precision: 0
+              ) %>
+        </span>
+      </div>
+
+    </div>
+
+    <p class="reservations-confirm__note">
+      上記内容でよろしければ「予約を確定」ボタンを押してください。
+    </p>
+
+    <!-- 予約確定フォーム -->
+    <%= form_with model: @reservation,
+                  url: room_reservations_path(@room),
+                  method: :post do |form| %>
+
+      <%= form.hidden_field :checkin_at %>
+      <%= form.hidden_field :checkout_at %>
+      <%= form.hidden_field :guest_count %>
+
+      <%= form.submit "予約を確定",
+                      class: "reservations-confirm__submit" %>
+
+    <% end %>
+
+    <%= link_to "キャンセル",
+                room_path(@room),
+                class: "reservations-confirm__cancel" %>
+
+  </div>
+
+</div>

@@ -1,0 +1,197 @@
+/* ========================================
+   施設登録・編集ページ共通
+======================================== */
+
+/* ページ見出し */
+.rooms-form-page__header {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.rooms-form-page__title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.rooms-form-page__subtitle {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* フォーム全体 */
+.rooms-form {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* 入力エラー */
+.rooms-form__errors {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid #e8a0a0;
+  border-radius: 8px;
+  background-color: #fff4f4;
+  color: #b33;
+}
+
+.rooms-form__errors p {
+  margin: 0 0 10px;
+  font-weight: bold;
+}
+
+.rooms-form__errors ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ラベルと入力欄 */
+.rooms-form__row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+.rooms-form__row > label {
+  padding-top: 14px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* テキスト入力欄・テキストエリア */
+.rooms-form__row input:not([type="file"]),
+.rooms-form__row textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background-color: #fff;
+  color: #333;
+  font-size: 15px;
+}
+
+.rooms-form__row input:focus,
+.rooms-form__row textarea:focus {
+  outline: none;
+  border-color: #ff795b;
+  box-shadow: 0 0 0 2px rgba(255, 121, 91, 0.15);
+}
+
+/* テキストエリア */
+.rooms-form__row textarea {
+  min-height: 150px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+/* 画像選択欄 */
+.rooms-form__image-field {
+  min-width: 0;
+}
+
+.rooms-form__image-preview {
+  width: 240px;
+  max-width: 100%;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.rooms-form__image-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 581 / 335;
+  object-fit: cover;
+}
+
+.rooms-form__image-field input[type="file"] {
+  display: block;
+  max-width: 100%;
+}
+
+.rooms-form__help {
+  margin: 10px 0 0;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 登録・更新ボタン */
+.rooms-form__actions {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 40px auto 0;
+}
+
+.rooms-form__submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff795b;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rooms-form__submit:hover {
+  opacity: 0.85;
+}
+
+/* キャンセルリンク */
+.rooms-form__cancel {
+  display: block;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  color: #666;
+  text-align: center;
+  text-decoration: none;
+}
+
+.rooms-form__cancel:hover {
+  background-color: #f7f7f7;
+}
+
+/* ========================================
+   スマートフォン
+   ラベルと入力欄を縦並びにする
+======================================== */
+@media (max-width: 767px) {
+  .rooms-form-page__header {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .rooms-form-page__title {
+    font-size: 24px;
+  }
+
+  .rooms-form__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .rooms-form__row > label {
+    padding-top: 0;
+  }
+
+  .rooms-form__image-preview {
+    width: 100%;
+  }
+
+  .rooms-form__actions {
+    max-width: none;
+    margin-top: 32px;
+  }
+}

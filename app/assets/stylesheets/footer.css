@@ -1,0 +1,55 @@
+/* ========================================
+   フッター
+======================================== */
+
+.home-footer {
+  display: flex;
+  align-items: center;
+
+  min-height: 340px;
+  padding: 60px 0;
+  box-sizing: border-box;
+
+  margin-top: auto;
+
+  background-color: #1e2538;
+  color: #ffffff;
+}
+
+.home-footer__inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.home-footer__logo {
+  margin-bottom: 8px;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.home-footer__inner p {
+  margin: 0;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 767px) {
+
+  .home-footer {
+    min-height: 240px;
+    padding: 50px 0;
+  }
+
+  .home-footer__logo {
+    font-size: 30px;
+  }
+
+}

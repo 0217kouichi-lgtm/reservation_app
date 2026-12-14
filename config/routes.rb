@@ -1,4 +1,31 @@
 Rails.application.routes.draw do
+  devise_for :users, controllers: {
+      registrations: "users/registrations"
+    }
+
+  resource :profile, only: %i[show edit update]
+
+  resource :account, only: :show
+
+
+  resources :rooms do
+    collection do
+      get :own
+    end
+
+    # 施設に紐づく予約機能
+    resources :reservations, only: %i[new create] do
+      collection do
+        post :confirm
+      end
+    end
+  end
+
+# 自分の予約一覧
+resources :reservations, only: :index
+
+
+  root "pages#home"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

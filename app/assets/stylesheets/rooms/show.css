@@ -1,0 +1,428 @@
+/* ========================================
+   施設詳細ページ
+======================================== */
+
+/* 戻るリンク */
+.rooms-show__back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #666;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.rooms-show__back-link:hover {
+  color: #ff795b;
+}
+
+/* 画像と施設情報 */
+.rooms-show__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* 施設画像 */
+.rooms-show__image {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.rooms-show__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 581 / 335;
+  object-fit: cover;
+}
+
+/* 施設情報 */
+.rooms-show__info {
+  min-width: 0;
+  padding: 28px;
+  border-radius: 14px;
+  background-color: #fff8f2;
+  box-sizing: border-box;
+}
+
+.rooms-show__name {
+  margin: 0 0 16px;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.rooms-show__address {
+  margin: 0 0 24px;
+  color: #777;
+  font-size: 14px;
+}
+
+.rooms-show__price {
+  margin-bottom: 28px;
+  color: #ff795b;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.rooms-show__price span {
+  color: #777;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.rooms-show__description {
+  padding-top: 20px;
+  border-top: 1px solid #e8ded6;
+}
+
+.rooms-show__description h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.rooms-show__description p {
+  margin: 0;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   タブレット・スマートフォン
+   画像と施設情報を縦並びにする
+======================================== */
+@media (max-width: 991px) {
+  .rooms-show__content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .rooms-show__image img {
+    aspect-ratio: 581 / 335;
+  }
+
+  .rooms-show__info {
+    padding: 24px;
+  }
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+@media (max-width: 639px) {
+  .rooms-show__info {
+    padding: 18px;
+  }
+
+  .rooms-show__name {
+    font-size: 23px;
+  }
+
+  .rooms-show__price {
+    font-size: 24px;
+  }
+}
+
+/* 編集・削除ボタン */
+.rooms-show__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.rooms-show__edit-link,
+.rooms-show__delete-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 120px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff795b;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  line-height: 1.5;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.rooms-show__edit-link:hover,
+.rooms-show__delete-button:hover {
+  opacity: 0.85;
+}
+
+/* ========================================
+   施設削除確認モーダル
+======================================== */
+
+/* モーダル本体 */
+.room-delete-modal {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 40px);
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+/* モーダルの背景 */
+.room-delete-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* モーダル内部 */
+.room-delete-modal__content {
+  padding: 28px;
+}
+
+/* タイトル */
+.room-delete-modal__title {
+  margin: 0 0 24px;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* 施設画像 */
+.room-delete-modal__image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.room-delete-modal__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 581 / 335;
+  object-fit: cover;
+}
+
+/* 施設情報 */
+.room-delete-modal__info {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #fff8f2;
+}
+
+.room-delete-modal__info p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.room-delete-modal__info p:last-child {
+  margin-bottom: 0;
+}
+
+/* 削除時の注意文 */
+.room-delete-modal__warning {
+  margin: 20px 0;
+  color: #c44;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ボタン配置 */
+.room-delete-modal__actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* キャンセルボタン */
+.room-delete-modal__cancel {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 削除ボタンを囲むform */
+.room-delete-modal__actions form {
+  flex: 1;
+  margin: 0;
+}
+
+/* 削除確定ボタン */
+.room-delete-modal__confirm {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c94b4b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.room-delete-modal__cancel:hover {
+  background-color: #f5f5f5;
+}
+
+.room-delete-modal__confirm:hover {
+  background-color: #ae3838;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+@media (max-width: 639px) {
+  .room-delete-modal__content {
+    padding: 20px;
+  }
+
+  .room-delete-modal__title {
+    font-size: 19px;
+  }
+
+  .room-delete-modal__actions {
+    flex-direction: column-reverse;
+  }
+}
+
+
+/* ========================================
+   宿泊予約フォーム
+======================================== */
+
+/* 予約フォーム全体 */
+.rooms-show__booking {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e8ded6;
+}
+
+/* 予約フォームの見出し */
+.rooms-show__booking-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* 入力フォーム */
+.rooms-show__booking form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+  border-radius: 6px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* 入力項目 */
+.rooms-show__booking-field {
+  min-width: 0;
+}
+
+/* ラベル */
+.rooms-show__booking-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 日付・人数入力欄 */
+.rooms-show__booking-field input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #444;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 入力欄にフォーカスしたとき */
+.rooms-show__booking-field input:focus {
+  outline: none;
+  border-color: #ff795b;
+  box-shadow: 0 0 0 2px rgba(255, 121, 91, 0.15);
+}
+
+/* バリデーションエラー */
+.rooms-show__field-error {
+  margin: 6px 0 0;
+  color: #c44;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 予約確認ボタン */
+.rooms-show__booking-submit {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff795b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.rooms-show__booking-submit:hover {
+  opacity: 0.85;
+}
+
+/* ログイン案内 */
+.rooms-show__booking > p {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 14px;
+}
+
+.rooms-show__booking > a {
+  color: #4386a6;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.rooms-show__booking > a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 639px) {
+
+  .rooms-show__booking-title {
+    font-size: 18px;
+  }
+
+  .rooms-show__booking form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .rooms-show__booking-submit {
+    grid-column: auto;
+  }
+
+}
