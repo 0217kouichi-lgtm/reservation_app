@@ -214,42 +214,6 @@
   font-size: 12px;
 }
 
-
-/* ========================================
-   フッター
-======================================== */
-
-.home-footer {
-  display: flex;
-  align-items: center;
-
-  min-height: 340px;
-  padding: 60px 0;
-  box-sizing: border-box;
-
-  background-color: #1e2538;
-  color: #ffffff;
-}
-
-.home-footer__inner {
-  width: 92%;
-  max-width: 1080px;
-  margin: 0 auto;
-}
-
-.home-footer__logo {
-  margin-bottom: 8px;
-  font-size: 38px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.home-footer__inner p {
-  margin: 0;
-  font-size: 12px;
-}
-
-
 /* ========================================
    タブレット
 ======================================== */
@@ -303,15 +267,6 @@
   .home-area-card__label {
     left: 10px;
     bottom: 10px;
-  }
-
-  .home-footer {
-    min-height: 240px;
-    padding: 50px 0;
-  }
-
-  .home-footer__logo {
-    font-size: 30px;
   }
 
 }
